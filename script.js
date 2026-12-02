@@ -20,7 +20,7 @@ async function searchLocation() {
         const div = document.createElement("div");
 
         div.textContent =
-            place.name + " - " + place.countryName;
+            place.city_name + " - " + place.country_name;
 
         div.onclick = () => selectLocation(place);
 
@@ -31,7 +31,7 @@ async function searchLocation() {
 
 function selectLocation(place) {
 
-    document.getElementById("location").value = place.name;
+    document.getElementById("location").value = place.city_name;
 
     document.getElementById("location_id").value = place.id;
 
