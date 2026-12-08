@@ -58,7 +58,6 @@ def get_location(city):
     
     return location.latitude, location.longitude
 
-city = "Colombo"
 
 latitude, longitude = get_location(city)
 
