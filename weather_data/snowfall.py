@@ -58,7 +58,6 @@ def get_location(city):
     
     return location.latitude, location.longitude
 
-city = "Colombo"
 
 latitude, longitude = get_location(city)
 
@@ -213,7 +212,7 @@ forecast["NHITS"]= forecast["NHITS"].astype(str) +"("+forecast["snowfall_status"
 forecast["location"]=city
 forecast = forecast.drop(columns=["snowfall_status"])
 snowfall_forecast=pd.DataFrame(forecast)
-snowfall_forecast.to_csv(fr"C:\Users\techi\OneDrive\Desktop\AI\data\{city}\snowfall_data.csv", index=False)
+snowfall_forecast.to_csv("data/{city}/snowfall_data.csv", index=False)
 print(forecast)
 
 # Generate future month labels
