@@ -197,18 +197,17 @@ forecast["NHITS"]=forecast["NHITS"].round(2)
 forecast["NHITS"]= forecast["NHITS"].astype(str)
 temp_forecast=pd.DataFrame(forecast)
 
-path=rf"/data/{city}"
+BASE_DIR = Path(__file__).resolve().parent
+path=BASE_DIR/"data"/city
 
 
-# Create directory if it doesn't exist
-os.makedirs(path, exist_ok=True)
+path.mkdir(parents=True, exist_ok=True)
 
 # Create CSV file path
-file_path = os.path.join(path, "temp_data.csv")
+file_path = path / "temp_data.csv"
 
 # Save CSV
 temp_forecast.to_csv(file_path, index=False)
-
 
 
 # Generate future month labels
