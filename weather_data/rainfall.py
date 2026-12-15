@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import calendar
 import os
 import sys
+from pathlib import Path
 
 city = " ".join(sys.argv[1:])
 from neuralforecast import NeuralForecast
@@ -219,16 +220,14 @@ forecast["NHITS"]= forecast["NHITS"].astype(str) +" "+"("+forecast["Rainfall_Int
 forecast = forecast.drop(columns=["Rainfall_Intensity"])
 forecast["location"]=city
 rainfall_forecast=pd.DataFrame(forecast)
+BASE_DIR = Path(__file__).resolve().parent
+path=BASE_DIR/"data"/city
 
-path=rf"/data/{city}"
 
-
-# Create directory if it doesn't exist
-os.makedirs(path, exist_ok=True)
+path.mkdir(parents=True, exist_ok=True)
 
 # Create CSV file path
-file_path = os.path.join(path, "rainfall_data.csv")
+file_path = path / "rainfall_data.csv"
 
 # Save CSV
 rainfall_forecast.to_csv(file_path, index=False)
-
