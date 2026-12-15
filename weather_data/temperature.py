@@ -46,7 +46,7 @@ from lightning.pytorch.callbacks import EarlyStopping
 
 
 
-
+city = " ".join(sys.argv[1:])
 def get_location(city):
 
     geolocator= Nominatim(user_agent="weather_app")
@@ -196,8 +196,20 @@ forecast["location"]=city
 forecast["NHITS"]=forecast["NHITS"].round(2)
 forecast["NHITS"]= forecast["NHITS"].astype(str)
 temp_forecast=pd.DataFrame(forecast)
-temp_forecast.to_csv("data/{city}/temp_data.csv", index=False)
-print(forecast)
+
+path=rf"/data/{city}"
+
+
+# Create directory if it doesn't exist
+os.makedirs(path, exist_ok=True)
+
+# Create CSV file path
+file_path = os.path.join(path, "temp_data.csv")
+
+# Save CSV
+temp_forecast.to_csv(file_path, index=False)
+
+
 
 # Generate future month labels
 
