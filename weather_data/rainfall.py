@@ -14,7 +14,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 import calendar
 import os
+import sys
 
+city = " ".join(sys.argv[1:])
 from neuralforecast import NeuralForecast
 from neuralforecast.models import NHITS
 
@@ -218,17 +220,15 @@ forecast = forecast.drop(columns=["Rainfall_Intensity"])
 forecast["location"]=city
 rainfall_forecast=pd.DataFrame(forecast)
 
-path="/data/{city}"
-file_path="/data/{city}/rainfall_data.csv"
+path=rf"/data/{city}"
 
 
-if os.path.isdir(path):
-    if os.path.exists(file_path):
-         rainfall_forecast.to_csv(file_path, index=False)
-else:
-    os.makedirs(path, exist_ok=True)
-    rainfall_forecast.to_csv(file_path, index=False)
+# Create directory if it doesn't exist
+os.makedirs(path, exist_ok=True)
 
+# Create CSV file path
+file_path = os.path.join(path, "rainfall_data.csv")
 
-# Generate future month labels
+# Save CSV
+rainfall_forecast.to_csv(file_path, index=False)
 
